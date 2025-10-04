@@ -1,0 +1,36 @@
+1. Kiến trúc Client-Server với Socket trong Java
+
+TCP (có nối kết): tin cậy, trao đổi qua 4 bước:
+Server: bind() + listen() → Client: connect() → Trao đổi: read()/write() → Đóng: close().
+
+Lớp dùng: Socket (Client), ServerSocket (Server).
+
+Server có 2 kiểu: tuần tự (một client tại một thời điểm) hoặc đa luồng (phục vụ nhiều client song song).
+
+UDP (không nối kết): nhanh hơn, không đảm bảo chính xác, dùng trong truyền audio/video.
+
+Lớp dùng: DatagramSocket (socket UDP), DatagramPacket (gói tin).
+
+Trao đổi bằng send() và receive().
+
+Multicast (truyền theo nhóm)
+
+Gửi dữ liệu đến nhiều client cùng lúc tại một địa chỉ lớp D (224.0.0.0 – 239.255.255.255).
+
+Lớp chính: MulticastSocket, với các phương thức joinGroup() và leaveGroup().
+
+Thực hành mã nguồn Java
+
+TCP: EchoChatClient.java, EchoChatSingleServer.java (tuần tự), EchoChatMultiServer.java (đa luồng).
+
+UDP: EchoServer.java, EchoClient.java.
+
+Multicast: MulticastSender.java, MulticastReceiver.java.
+
+Tóm lại, bạn chỉ cần nhớ:
+
+TCP = tin cậy, chậm, dùng Socket/ServerSocket, có thể đa luồng.
+
+UDP = nhanh, không tin cậy, dùng DatagramSocket/DatagramPacket.
+
+Multicast = gửi cho cả nhóm, dùng MulticastSocket.
